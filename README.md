@@ -3,6 +3,13 @@
 > **Unified Dairy Plant Energy, Waste Analytics & AI Hygiene Management System**  
 > *A software-only industrial intelligence platform for sustainable, zero-waste, and compliant dairy manufacturing.*
 
+### 🌐 Live Demo
+- **Web App:** https://dairypluse-i9xi.onrender.com
+- **API Docs (Swagger):** https://dairypluse-i9xi.onrender.com/docs
+- **Health Check:** https://dairypluse-i9xi.onrender.com/health
+
+*(Hosted on Render's free tier — if idle for ~15 minutes, the first load may take 30–60 seconds to wake up.)*
+
 ---
 
 ## 🌟 Overview & Core Principles
