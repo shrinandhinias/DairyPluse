@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+venv/
+.venv*/
+
+# Build & caches
+client/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets
+.env
+backend/.env
+
+# Local databases & large uploaded media
+backend/*.db
+backend/*.db-journal
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS / editor clutter
+.DS_Store
+._*
+__MACOSX/
+.vscode/
