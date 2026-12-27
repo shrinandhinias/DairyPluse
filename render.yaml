@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: dairypulse
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: JWT_SECRET_KEY
+        generateValue: true

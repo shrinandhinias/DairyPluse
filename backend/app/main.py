@@ -1,8 +1,9 @@
 from contextlib import asynccontextmanager
 from datetime import datetime
-from fastapi import FastAPI, Request
+from pathlib import Path
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
@@ -127,6 +128,27 @@ app.include_router(energy_router)
 app.include_router(alerts_router)
 app.include_router(reports_router)
 app.include_router(demo_router)
+
+# ── Serve Built React Frontend (Single-Service Production Deployment) ───────
+FRONTEND_DIST = Path(__file__).resolve().parent.parent.parent / "client" / "dist"
+if FRONTEND_DIST.exists():
+    assets_dir = FRONTEND_DIST / "assets"
+    if assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+    @app.get("/{full_path:path}")
+    def serve_frontend(full_path: str):
+        if full_path.startswith(("api/", "uploads/")) or full_path in {"health", "docs", "redoc", "openapi.json"}:
+            raise HTTPException(status_code=404, detail="Not found")
+        if full_path:
+            dist_root = FRONTEND_DIST.resolve()
+            candidate = (dist_root / full_path).resolve()
+            if candidate.is_relative_to(dist_root) and candidate.is_file():
+                return FileResponse(str(candidate))
+        index_file = FRONTEND_DIST / "index.html"
+        if index_file.exists():
+            return FileResponse(str(index_file))
+        raise HTTPException(status_code=404, detail="Frontend build not found")
 
 if __name__ == "__main__":
     import uvicorn
